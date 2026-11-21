@@ -82,6 +82,13 @@ I added a custom terminal manager (kind of a VS Code-ish workflow) because I wan
 
 If a shell exits (like typing `exit`), that terminal is removed from the list automatically.
 
+## Window Resize
+
+- Increase window width: `<M-=>` (Alt+=)
+- Decrease window width: `<M-->` (Alt+-)
+
+These are handy when `Ctrl+w` shortcuts get intercepted by the OS/desktop. You can also use `:vertical resize +5` / `:vertical resize -5`.
+
 ## Markdown Preview
 
 `markview.nvim` renders Markdown inside Neovim. Open a Markdown buffer and run `:Markview` to toggle rendering in the current view, or `:Markview splitToggle` for a side-by-side editor and preview. It uses the configured Treesitter `markdown` and `markdown_inline` parsers.

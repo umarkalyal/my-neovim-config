@@ -54,6 +54,10 @@ map("n", "<leader>w", "<cmd>w<cr>", { desc = "Save" })
 map("n", "<C-h>", "<C-w>h")
 map("n", "<C-l>", "<C-w>l")
 
+-- Window width resize (normal mode)
+map("n", "<M-=>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
+map("n", "<M-->", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
+
 -- Exit terminal insert mode quickly
 map("t", "<Esc><Esc>", "<C-\\><C-n>")
 
