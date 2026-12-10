@@ -14,6 +14,7 @@ Hi, hope you are doing well, this is my personal Neovim configuation.
 - Mason-managed LSP servers
 - In-buffer and side-by-side Markdown rendering with `markview.nvim`
 - Browser-based Markdown preview with `iamcco/markdown-preview.nvim`
+- PDF reading/rendering inside Neovim with `pdfreader.nvim` (image or text mode)
 - Blink completion
 - Lualine, Bufferline, Which-Key, Gitsigns, nvim-autopairs, Comment.nvim, Noice, and smooth scrolling with Neoscroll
 
@@ -48,6 +49,7 @@ Hi, hope you are doing well, this is my personal Neovim configuation.
 │       ├── noice.lua
 │       ├── nvim-tree.lua
 │       ├── opencode.lua
+│       ├── pdfreader.lua
 │       ├── telescope.lua
 │       ├── toggle-term.lua
 │       └── treesitter.lua
@@ -94,6 +96,25 @@ These are handy when `Ctrl+w` shortcuts get intercepted by the OS/desktop. You c
 `markview.nvim` renders Markdown inside Neovim. Open a Markdown buffer and run `:Markview` to toggle rendering in the current view, or `:Markview splitToggle` for a side-by-side editor and preview. It uses the configured Treesitter `markdown` and `markdown_inline` parsers.
 
 `iamcco/markdown-preview.nvim` is also available for a synchronized browser preview. Run `:MarkdownPreview` to open it, `:MarkdownPreviewToggle` to toggle it, or `:MarkdownPreviewStop` to stop it. A browser must be available to open the local preview page.
+
+## PDF Reader
+
+`pdfreader.nvim` lets you open and read PDFs inside Neovim.
+
+- Open a PDF: `:e ~/path/to/file.pdf` (or `nvim file.pdf`)
+- Navigate pages: `n` (next), `p` (previous)
+- Zoom: `z` (in), `q` (out), `e` (reset)
+- View modes: `:PDFReader setViewMode standard|dark|text`
+- Jump to page: `:PDFReader setPage <num>`
+- TOC/bookmarks: `:PDFReader showToc`, `:PDFReader showBookmarks`, `:PDFReader addBookmark`
+
+For actual PDF *page rendering* (not just text mode), run Neovim in Kitty or Ghostty and install the system dependencies: ImageMagick, Ghostscript, and poppler-utils. On Arch:
+
+```bash
+sudo pacman -S imagemagick ghostscript poppler
+```
+
+If the graphics backend isn't available, use `:PDFReader setViewMode text`.
 
 ## Notes
 
